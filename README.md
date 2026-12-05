@@ -1,4 +1,16 @@
-> **This branch targets Harvest Moon for Girl (SLPS-03087). See [GIRL.md](GIRL.md).** The text below describes the US version.
+# Harvest Moon for Girl (SLPS-03087), experimental native port
+
+**This branch targets the Japanese *Harvest Moon for Girl*.** It is a static recompilation (not a
+decompilation) based on HMBTN ReFarmed. The game starts and gets into the first day; saving and
+loading are untested. You need your own disc: no game files are included.
+
+- Build instructions, status and changes: [GIRL.md](GIRL.md)
+- English translation patch (separate project, not tested with this port):
+  [Yome-cmd/HarvestMoonForGirl-English](https://github.com/Yome-cmd/HarvestMoonForGirl-English)
+
+Everything below is the upstream README and describes the **US version**.
+
+---
 
 # HMBTN ReFarmed — Harvest Moon: Back to Nature, native PC port
 

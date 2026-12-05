@@ -16,6 +16,14 @@ or `build/` folders: they contain the game's code and data.
   mods and cheats.
 - Only the Girl version is supported on this branch. `build.py` and the launcher are US-only.
 
+## English translation
+
+[HarvestMoonForGirl-English](https://github.com/Yome-cmd/HarvestMoonForGirl-English) by
+Yome-cmd is a separate English translation patch for the same disc (SLPS-03087). It is made to
+produce a patched disc image for emulators or real hardware. It has **not been tested with this
+native port**: the port was only run with the original Japanese files, and a patch that changes
+the game's code could break the recompilation.
+
 ## Building (Windows)
 
 1. Copy `SLPS_030.87`, `A_FILE.BIN` and `A_FILE.HDT` from your disc into `extract/`.
