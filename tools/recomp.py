@@ -646,10 +646,45 @@ MODULE_SITE_HOOKS['GF_FARM'].update({
 MODULE_TEXT_HOOKS = {'saveload': (0x8001AC10, 'R[6] = memcard_text(R[6]);')}
 
 
-# Girl version: the hooks above are US addresses (widescreen, co-op, cheats, quick text): none apply.
+# Girl version: the hooks above are US addresses (co-op, cheats, quick text and more): none apply as they are.
 SITE_HOOKS, ENTRY_HOOKS, MODULE_SITE_HOOKS, MODULE_ENTRY_HOOKS, MODULE_TEXT_HOOKS = {}, {}, {}, {}, {}
 TAG_STORES_IN = set()
 UNSCALED_CYCLES = {0x80033F30}   # libetc VSync wait
+
+# Widescreen for Harvest Moon for Girl (SLPS-03087): the US widescreen hooks above, at the same
+# routines found in this executable by comparing instructions (the English patch leaves them
+# untouched). The player's position is 8012B198 here (US 80128B88).
+SITE_HOOKS.update({
+    0x8001EA84: '{ int k_ = R[4] == 0x8012B198u ? 1 : 0; SPRITE_ANCHOR(R[3], R[2], k_); }',
+    0x800DB1D8: 'SPRITE_ALIAS(MEM_R16(R[29] + 48u), MEM_R16(R[29] + 52u), MEM_R32(R[29] + 16u), R[2]);',
+    0x8001DEB4: 'R[4] = (uint32_t)gte_widescreen_angle((int32_t)R[4]);',
+    0x8001DEFC: 'R[4] = (uint32_t)gte_widescreen_angle((int32_t)R[4]);',
+    0x800DB078: 'FIELD_RANGE(R[29] + 24u);',
+    0x800CB8CC: 'g_held_call = 1;', 0x800CB8D0: 'g_held_call = 0;',
+    0x800CDD40: 'g_item_call = 1;', 0x800CDD44: 'g_item_call = 0;',
+    0x80022F24: 'g_menu_tile = 96;', 0x80022F28: 'g_menu_tile = 0;'})
+# the HUD icons: this version has one routine per icon, each calling the sprite builder
+for _a in (0x80025228, 0x800252AC, 0x80025330, 0x800253B4, 0x80025438, 0x80025538,
+           0x800255D4, 0x80025670, 0x8002570C, 0x80025790, 0x80025820):
+    SITE_HOOKS[_a + 4] = 'g_hud_call = 1;'
+    SITE_HOOKS[_a + 8] = 'g_hud_call = 0;'
+HUD_BUILDERS = (0x80015528, 0x80015478, 0x800153D8, 0x80019724, 0x8001A8E0)
+ENTRY_HOOKS.update({a: 'HUD_BEGIN();' for a in HUD_BUILDERS})
+ENTRY_HOOKS.update({0x800163EC: 'SPRITE_BEGIN(MEM_R16(R[29] + 24u), MEM_R16(R[29] + 28u));',
+                    0x80016750: 'SPRITE_BEGIN(MEM_R16(R[29] + 20u), MEM_R16(R[29] + 24u));',
+                    0x80016DC8: 'SPRITE_BEGIN(R[7], MEM_R16(R[29] + 16u));',
+                    0x800D8BE4: 'ITEM_BEGIN(R[7], MEM_R16(R[29] + 16u));',
+                    0x800D8DB0: 'HELD_BEGIN();'})
+TAG_STORES_IN = {0x800163EC, 0x80016750, 0x80016DC8, 0x800D8DB0, *HUD_BUILDERS}
+MODULE_SITE_HOOKS = {
+    # back from the clock routine; the map screen's two picture draws
+    'GF_FARM': {0x800FED78: 'g_clock_draw = 0;',
+                0x80120860: 'g_menu_tile = -2;', 0x80120864: 'g_menu_tile = 0;',
+                0x80120E04: 'g_menu_tile = -2;', 0x80120E08: 'g_menu_tile = 0;'},
+    'GF_TITLE': {0x800BA74C: 'g_menu_tile = 0;', 0x800BA128: 'g_menu_tile = 0;'},
+}
+MODULE_ENTRY_HOOKS = {'GF_FARM': {0x800FED98: 'clock_begin(c);'},
+                      'GF_TITLE': {0x800BA210: 'g_menu_tile = 320;', 0x800BA0E8: 'g_menu_tile = -1;'}}
 
 
 def with_hooks(i, s, fn_start, mod):

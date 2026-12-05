@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0buildelease\HarvestMoonBTN.exe"
+start "" "%~dp0build\release\HarvestMoonBTN.exe"
