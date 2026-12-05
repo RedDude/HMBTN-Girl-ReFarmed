@@ -70,9 +70,9 @@ class FuncInfo:
 
 
 def load_modules():
-    exe = open(os.path.join(EXTRACT, 'SLUS_011.15'), 'rb').read()
-    mods = [Module('main', 0x80010000, exe[0x800:], 0x80011270, 0x80048B0C)]
-    h = struct.unpack('<33I', open(os.path.join(EXTRACT, 'A_FILE.HDT'), 'rb').read())
+    exe = open(os.path.join(EXTRACT, 'SLPS_030.87'), 'rb').read()
+    mods = [Module('main', 0x80010000, exe[0x800:], 0x800112BC, 0x80049FA0)]
+    h = struct.unpack('<36I', open(os.path.join(EXTRACT, 'A_FILE.HDT'), 'rb').read())
     f = open(os.path.join(EXTRACT, 'A_FILE.BIN'), 'rb')
     ovl = json.load(open(os.path.join(ROOT, 'tools', 'overlays.json')))
     for o in ovl:
@@ -274,7 +274,7 @@ def trace_function(mod, start, strong, all_strong_global):
 def analyse(mods, extra):
     main = mods[0]
     # initial strong entries
-    main.strong.add(0x80011278)
+    main.strong.add(0x800112C4)
     for name, addrs in extra.items():
         for m in mods:
             if m.name == name:
@@ -644,6 +644,12 @@ MODULE_SITE_HOOKS['GF_FARM'].update({
     0x800BCFAC: 'farm_area_loaded(R[16]);'})
 # ... and the texts those screens show (delay slot of each jal 8001AC10, the message box)
 MODULE_TEXT_HOOKS = {'saveload': (0x8001AC10, 'R[6] = memcard_text(R[6]);')}
+
+
+# Girl version: the hooks above are US addresses (widescreen, co-op, cheats, quick text): none apply.
+SITE_HOOKS, ENTRY_HOOKS, MODULE_SITE_HOOKS, MODULE_ENTRY_HOOKS, MODULE_TEXT_HOOKS = {}, {}, {}, {}, {}
+TAG_STORES_IN = set()
+UNSCALED_CYCLES = {0x80033F30}   # libetc VSync wait
 
 
 def with_hooks(i, s, fn_start, mod):

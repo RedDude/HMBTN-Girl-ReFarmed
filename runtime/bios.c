@@ -569,6 +569,9 @@ static void bios_a0(CPU *c, uint32_t fn) {
         break;
     }
     case 0x2A: /* memcpy */
+        /* the console BIOS counts the length as signed: negative copies nothing (the girl
+         * version asks for that when the first day starts) */
+        if ((int32_t)a2 < 0) { c->r[2] = a0; break; }
         if ((a0 & 0x1F800000u) == 0 && (a1 & 0x1F800000u) == 0) {
             for (uint32_t i = 0; i < a2; i++) ram_w8(a0 + i, ram_r8(a1 + i));
         } else {

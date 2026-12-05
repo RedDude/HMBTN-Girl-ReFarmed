@@ -1,3 +1,5 @@
+> **This branch targets Harvest Moon for Girl (SLPS-03087). See [GIRL.md](GIRL.md).** The text below describes the US version.
+
 # HMBTN ReFarmed — Harvest Moon: Back to Nature, native PC port
 
 An unofficial, native **Windows and Linux** version of *Harvest Moon: Back to Nature*

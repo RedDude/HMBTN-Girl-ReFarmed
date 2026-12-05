@@ -53,3 +53,6 @@ screenshots/
 # Python
 __pycache__/
 *.pyc
+
+# Girl version (Japanese disc) game files
+SLPS_*
